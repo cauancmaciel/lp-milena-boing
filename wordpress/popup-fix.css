@@ -1,0 +1,92 @@
+/* =====================================================================
+   CORREÇÃO DO POPUP (Elementor Pro) — milenapersonal.com
+   ---------------------------------------------------------------------
+   Problema: no celular o popup estoura a largura da tela.
+   O título "Preencha o formulário abaixo e receba..." fica CORTADO na
+   direita e o campo de nome encosta/passa da borda.
+
+   Causa: o popup está com largura fixa (px) em vez de largura
+   responsiva, e o conteúdo não está limitado a 100% da largura.
+
+   Solução: limitar o popup à largura da tela, forçar quebra de texto
+   e deixar os campos do formulário 100% dentro do container.
+
+   Onde aplicar (escolha UMA das opções):
+   1) Editor do Popup no Elementor:
+      abra o popup -> ícone de engrenagem (Configurações do Popup)
+      -> aba "Avançado" -> "CSS Personalizado" -> cole este código.
+      (Aqui você pode remover o seletor ".elementor-popup-modal" do
+       início de cada linha, pois o CSS já é escopado no popup.)
+   2) Aparência -> Personalizar -> CSS Adicional (vale pro site todo).
+   3) Elementor -> Configurações do Site -> CSS Personalizado.
+   ===================================================================== */
+
+/* --- Vale para qualquer tamanho de tela: garante caixa correta --- */
+.elementor-popup-modal .elementor-field-group,
+.elementor-popup-modal .elementor-field,
+.elementor-popup-modal input,
+.elementor-popup-modal textarea,
+.elementor-popup-modal select {
+  box-sizing: border-box !important;
+}
+
+/* --- Texto nunca corta: quebra palavra longa em vez de estourar --- */
+.elementor-popup-modal .elementor-heading-title,
+.elementor-popup-modal .elementor-widget-container,
+.elementor-popup-modal p {
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+  white-space: normal !important;
+}
+
+/* =====================================================================
+   AJUSTE PRINCIPAL — CELULAR (telas até 767px)
+   ===================================================================== */
+@media (max-width: 767px) {
+
+  /* 1) A "caixa" do popup nunca pode passar da largura da tela */
+  .elementor-popup-modal .dialog-widget-content,
+  .elementor-popup-modal .dialog-lightbox-widget-content {
+    width: 92vw !important;
+    max-width: 92vw !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    overflow: hidden !important;        /* corta qualquer sobra lateral */
+  }
+
+  /* 2) Seções, colunas e containers (estrutura antiga E nova/flexbox)
+        ficam 100% e sem padding lateral exagerado */
+  .elementor-popup-modal .elementor-section,
+  .elementor-popup-modal .elementor-container,
+  .elementor-popup-modal .elementor-column,
+  .elementor-popup-modal .e-con,
+  .elementor-popup-modal .e-con-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+  }
+
+  /* 3) Imagem do e-book não pode empurrar a largura */
+  .elementor-popup-modal img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  /* 4) Campos do formulário 100% e dentro da borda */
+  .elementor-popup-modal .elementor-field-group,
+  .elementor-popup-modal .elementor-field-group input,
+  .elementor-popup-modal .elementor-field,
+  .elementor-popup-modal input[type="text"],
+  .elementor-popup-modal input[type="email"],
+  .elementor-popup-modal input[type="tel"],
+  .elementor-popup-modal .elementor-button {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  /* 5) Título do formulário sem corte */
+  .elementor-popup-modal .elementor-heading-title {
+    font-size: 18px !important;
+    line-height: 1.3 !important;
+  }
+}
